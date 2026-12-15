@@ -1,21 +1,30 @@
 # StudioForge
 
-StudioForge is a GitHub Pages website for preparing game build requests. The current website UI supports selecting Roblox, Unity, Unreal Engine, or Godot and describing a game. Roblox is the first integration target; Unity, Unreal, and Godot are not enabled yet.
+StudioForge is a static website plus a local Roblox Studio bridge and plugin.
 
-## Website
+## Connect Roblox Studio
 
-After the GitHub Pages workflow succeeds, the site will be available at:
+This first version uses a local plugin connection, not Roblox OAuth. You do not need to type a Roblox password into StudioForge: Roblox Studio is already signed into the account you use in Studio.
 
-https://MRrutga.github.io/bonkbox-studios/
+1. Install Python 3 on the same PC as Roblox Studio.
+2. Download this repository, or download `bridge/server.py` from GitHub.
+3. Open Command Prompt in the downloaded folder and run: `python bridge/server.py`.
+4. Keep that terminal window open. It prints a six-digit pairing code.
+5. In Roblox Studio, create a local plugin script, paste the contents of `roblox-plugin/StudioForge.plugin.lua`, and save it as a plugin.
+6. Click the StudioForge button in the Plugins toolbar. Enter the pairing code and click Connect.
+7. Open the StudioForge website in a browser on the same PC. Check the local connection and submit a build request.
 
-## Deploy
+## Current build capability
 
-The GitHub Actions workflow in `.github/workflows/pages.yml` deploys the repository root to GitHub Pages whenever a commit is pushed to `main`.
+This is an early proof of connection, not a full AI game generator. The plugin currently creates a basic starter lobby, and adds hills or trees when those words appear in the prompt. Inspect the result in Studio and use Undo if needed. Do not publish generated work without reviewing it.
 
-If Pages is not enabled automatically, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source.
+## Requirements
 
-## Roblox build connection
+- Python 3
+- Roblox Studio
+- The website, Studio, and bridge running on the same PC
+- Keep the bridge terminal open while connected
 
-The website is static and cannot directly control Roblox Studio. Actual Roblox builds require the StudioForge local PC bridge and Roblox Studio plugin. The website checks for the bridge at `http://127.0.0.1:3210` and sends a build request only when a paired Studio session is available.
+## Security
 
-Do not put Roblox passwords, GitHub tokens, or AI API keys in this public repository.
+The bridge listens only on 127.0.0.1. Pairing uses a one-time code printed locally. Do not expose port 3210 to the internet. Never enter your Roblox password, GitHub token, or API secrets in this repository.
